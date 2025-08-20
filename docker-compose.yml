@@ -1,0 +1,103 @@
+version: '3.8'
+
+services:
+  # Appwrite Services
+  appwrite:
+    image: appwrite/appwrite:1.7.4
+    container_name: appwrite
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - appwrite-uploads:/storage/uploads
+      - appwrite-cache:/storage/cache
+      - appwrite-config:/storage/config
+      - appwrite-certificates:/storage/certificates
+    environment:
+      - _APP_OPENSSL_KEY_V1=your-secret-key-here
+      - _APP_DOMAIN=localhost
+      - _APP_SYSTEM_EMAIL_NAME=Appwrite
+      - _APP_SYSTEM_EMAIL_ADDRESS=system@appwrite.local
+      - _APP_SYSTEM_RESPONSE_FORMAT=JSON
+      - _APP_SYSTEM_TELEMETRY=disabled
+    depends_on:
+      - mariadb
+      - redis
+      - influxdb
+    networks:
+      - appwrite-network
+
+  mariadb:
+    image: mariadb:10.7
+    container_name: appwrite-mariadb
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_DATABASE=appwrite
+      - MYSQL_USER=appwrite
+      - MYSQL_PASSWORD=password
+    volumes:
+      - appwrite-mariadb:/var/lib/mysql
+    networks:
+      - appwrite-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: appwrite-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - appwrite-redis:/data
+    networks:
+      - appwrite-network
+
+  influxdb:
+    image: influxdb:2.0
+    container_name: appwrite-influxdb
+    restart: unless-stopped
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=appwrite
+      - DOCKER_INFLUXDB_INIT_PASSWORD=password
+      - DOCKER_INFLUXDB_INIT_ORG=appwrite
+      - DOCKER_INFLUXDB_INIT_BUCKET=appwrite
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=your-super-secret-auth-token
+    volumes:
+      - appwrite-influxdb:/var/lib/influxdb2
+    networks:
+      - appwrite-network
+
+  # Next.js Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nextjs-frontend
+    ports:
+      - '3000:3000'
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_APPWRITE_ENDPOINT=http://localhost/v1
+      - NEXT_PUBLIC_APPWRITE_PROJECT_ID=your-project-id
+      - APPWRITE_API_KEY=your-api-key-here
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - appwrite
+    networks:
+      - appwrite-network
+
+volumes:
+  appwrite-uploads:
+  appwrite-cache:
+  appwrite-config:
+  appwrite-certificates:
+  appwrite-mariadb:
+  appwrite-redis:
+  appwrite-influxdb:
+
+networks:
+  appwrite-network:
+    driver: bridge

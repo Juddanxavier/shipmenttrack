@@ -1,0 +1,205 @@
+# AppShipment Environment Configuration
+# Copy this file to .env.local and update the values
+
+# =============================================================================
+# APP CONFIGURATION
+# =============================================================================
+
+NEXT_PUBLIC_APP_NAME=AppShipment
+NEXT_PUBLIC_APP_VERSION=2.0.0
+NEXT_PUBLIC_APP_ENVIRONMENT=development
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:3000/api
+
+# =============================================================================
+# APPSWRITE CONFIGURATION
+# =============================================================================
+
+# Appwrite Server Configuration
+NEXT_PUBLIC_APPWRITE_URL=http://localhost/v1
+NEXT_PUBLIC_APPWRITE_PROJECT_ID=your-project-id-here
+NEXT_PUBLIC_APPWRITE_DATABASE_ID=appshipment_db
+NEXT_PUBLIC_APPWRITE_USER_COLLECTION_ID=users
+
+# Appwrite API Keys (Create these in Appwrite Console)
+# NEXT_PUBLIC_APPWRITE_API_KEY=your-client-api-key-here
+# APPWRITE_ADMIN_API_KEY=your-admin-api-key-here
+
+# =============================================================================
+# TRACKING API CONFIGURATION
+# =============================================================================
+
+# EasyPost Configuration (Primary) - Handles DHL, FedEx, UPS, USPS, Aramex, DPD, etc.
+# Get your API key from: https://www.easypost.com/
+NEXT_PUBLIC_EASYPOST_API_KEY=your_easypost_api_key_here
+
+# RapidAPI Configuration (Fallback) - Additional carriers and backup service
+# Get your API key from: https://rapidapi.com/
+NEXT_PUBLIC_RAPIDAPI_KEY=your_rapidapi_key_here
+NEXT_PUBLIC_RAPIDAPI_HOST=trackingapi.p.rapidapi.com
+
+# =============================================================================
+# DIRECT CARRIER API CONFIGURATION (Optional)
+# =============================================================================
+# Use these if you want to integrate directly with carrier APIs instead of EasyPost/RapidAPI
+# This provides lower costs and direct access to carrier data
+
+# DHL Direct API Configuration
+# Get your API key from: https://developer.dhl.com/
+NEXT_PUBLIC_DHL_API_KEY=your_dhl_api_key_here
+NEXT_PUBLIC_DHL_API_URL=https://api-test.dhl.com/parcel/de/v1
+
+# FedEx Direct API Configuration
+# Get your API key from: https://developer.fedex.com/
+NEXT_PUBLIC_FEDEX_API_KEY=your_fedex_api_key_here
+NEXT_PUBLIC_FEDEX_CLIENT_SECRET=your_fedex_client_secret_here
+NEXT_PUBLIC_FEDEX_ACCOUNT_NUMBER=your_fedex_account_number_here
+NEXT_PUBLIC_FEDEX_API_URL=https://apis-sandbox.fedex.com
+
+# Aramex Direct API Configuration
+# Get your API key from: https://www.aramex.com/ae/en/developers
+NEXT_PUBLIC_ARAMEX_API_KEY=your_aramex_api_key_here
+NEXT_PUBLIC_ARAMEX_USERNAME=your_aramex_username_here
+NEXT_PUBLIC_ARAMEX_PASSWORD=your_aramex_password_here
+NEXT_PUBLIC_ARAMEX_ACCOUNT_NUMBER=your_aramex_account_number_here
+NEXT_PUBLIC_ARAMEX_ACCOUNT_PIN=your_aramex_account_pin_here
+NEXT_PUBLIC_ARAMEX_ACCOUNT_ENTITY=BOM
+NEXT_PUBLIC_ARAMEX_ACCOUNT_COUNTRY_CODE=IN
+NEXT_PUBLIC_ARAMEX_API_URL=https://ws.aramex.net/ShippingAPI.V2/Tracking/Service_1_0.svc/json
+
+# UPS Direct API Configuration (Optional)
+# Get your API key from: https://developer.ups.com/
+NEXT_PUBLIC_UPS_API_KEY=your_ups_api_key_here
+NEXT_PUBLIC_UPS_USERNAME=your_ups_username_here
+NEXT_PUBLIC_UPS_PASSWORD=your_ups_password_here
+NEXT_PUBLIC_UPS_ACCOUNT_NUMBER=your_ups_account_number_here
+NEXT_PUBLIC_UPS_API_URL=https://wwwcie.ups.com/api
+
+# USPS Direct API Configuration (Optional)
+# Get your API key from: https://www.usps.com/business/web-tools-apis/
+NEXT_PUBLIC_USPS_API_KEY=your_usps_api_key_here
+NEXT_PUBLIC_USPS_API_URL=https://secure.shippingapis.com/ShippingAPI.dll
+
+# =============================================================================
+# FEATURE FLAGS
+# =============================================================================
+
+# Enable/disable features
+NEXT_PUBLIC_ENABLE_ANALYTICS=true
+NEXT_PUBLIC_ENABLE_MONITORING=true
+NEXT_PUBLIC_ENABLE_NOTIFICATIONS=true
+NEXT_PUBLIC_ENABLE_TRACKING=true
+NEXT_PUBLIC_ENABLE_LEADS=true
+
+# =============================================================================
+# SECURITY CONFIGURATION
+# =============================================================================
+
+# Content Security Policy
+NEXT_PUBLIC_ENABLE_CSP=true
+NEXT_PUBLIC_CSP_NONCE=
+
+# HTTPS and Security Headers
+NEXT_PUBLIC_ENABLE_HSTS=true
+NEXT_PUBLIC_ENABLE_CORS=true
+
+# =============================================================================
+# PERFORMANCE CONFIGURATION
+# =============================================================================
+
+# Caching and Compression
+NEXT_PUBLIC_ENABLE_CACHE=true
+NEXT_PUBLIC_ENABLE_COMPRESSION=true
+NEXT_PUBLIC_ENABLE_MINIFICATION=true
+
+# =============================================================================
+# ANALYTICS AND MONITORING
+# =============================================================================
+
+# Google Analytics (Optional)
+NEXT_PUBLIC_GOOGLE_ANALYTICS_ID=
+
+# Sentry Error Tracking (Optional)
+NEXT_PUBLIC_SENTRY_DSN=
+
+# LogRocket Session Replay (Optional)
+NEXT_PUBLIC_LOGROCKET_APP_ID=
+
+# =============================================================================
+# MULTI-DOMAIN CONFIGURATION
+# =============================================================================
+
+# Default domain for multi-domain setup
+NEXT_PUBLIC_DEFAULT_DOMAIN_SLUG=india
+
+# Domain Configuration - UPDATE THESE WITH YOUR ACTUAL DOMAIN NAMES
+NEXT_PUBLIC_INDIA_DOMAIN=your-india-domain.com
+NEXT_PUBLIC_SRILANKA_DOMAIN=your-srilanka-domain.com
+
+# =============================================================================
+# EMAIL CONFIGURATION (Optional)
+# =============================================================================
+
+# SMTP Settings for email notifications
+# NEXT_PUBLIC_SMTP_HOST=smtp.gmail.com
+# NEXT_PUBLIC_SMTP_PORT=587
+# NEXT_PUBLIC_SMTP_USERNAME=your-email@gmail.com
+# NEXT_PUBLIC_SMTP_PASSWORD=your-app-password
+
+# =============================================================================
+# PAYMENT INTEGRATION (Optional)
+# =============================================================================
+
+# Stripe Configuration
+# NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_key
+# STRIPE_SECRET_KEY=sk_test_your_stripe_secret
+
+# PayPal Configuration
+# NEXT_PUBLIC_PAYPAL_CLIENT_ID=your_paypal_client_id
+# PAYPAL_SECRET=your_paypal_secret
+
+# =============================================================================
+# DEVELOPMENT SETTINGS
+# =============================================================================
+
+# Debug Mode
+NEXT_PUBLIC_DEBUG_MODE=false
+
+# Log Level
+NEXT_PUBLIC_LOG_LEVEL=info
+
+# =============================================================================
+# PRODUCTION SETTINGS
+# =============================================================================
+
+# For production deployment, update these values:
+# NEXT_PUBLIC_APP_ENVIRONMENT=production
+# NEXT_PUBLIC_APPWRITE_URL=https://your-appwrite-domain.com/v1
+# NEXT_PUBLIC_BASE_URL=https://your-domain.com
+# NEXT_PUBLIC_INDIA_DOMAIN=appshipment.in
+# NEXT_PUBLIC_SRILANKA_DOMAIN=appshipment.lk
+# NEXT_PUBLIC_DEBUG_MODE=false
+# NEXT_PUBLIC_LOG_LEVEL=error
+
+# =============================================================================
+# DEPLOYMENT CONFIGURATION
+# =============================================================================
+
+# Build Configuration
+NEXT_PUBLIC_BUILD_ID=
+NEXT_PUBLIC_BUILD_TIME=
+
+# =============================================================================
+# NOTES
+# =============================================================================
+
+# 1. Replace 'your-project-id-here' with your actual Appwrite project ID
+# 2. Generate API keys in your Appwrite console
+# 3. Update domain names for multi-domain setup
+# 4. Configure email settings if using email notifications
+# 5. Add payment keys if integrating payment systems
+# 6. Set up analytics tracking IDs for monitoring
+# 7. Update all URLs for production deployment
+# 8. Get EasyPost API key from: https://www.easypost.com/
+# 9. Get RapidAPI key from: https://rapidapi.com/
+# 10. Both tracking APIs support multiple carriers with single API keys 
